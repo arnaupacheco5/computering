@@ -15,7 +15,7 @@ Former daily driver. Now used for YouTube in bed, for taking along on computer r
 - **Fedora KDE**, installed 2026-12-13, replacing Ubuntu (GNOME). Fedora version: not recorded (TODO).
 - Setup: `scripts/fedora-kde-setup.sh` (see `runbooks/reinstall-fedora-kde.md`). Whether it has been run yet: not recorded (TODO).
 - Steam via dnf (RPM Fusion nonfree), not flatpak. Firefox: flatpak (RPM removed by the script).
-- Backups: Kup (System Settings > Backups), destination TODO.
+- Backups: Kup (System Settings > Backups). Destination will be Cobblestone; setup postponed (decided 2026-12-13).
 - No KDE settings changed from defaults recorded yet.
 
 ## Apps

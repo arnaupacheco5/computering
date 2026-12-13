@@ -42,7 +42,7 @@ Kup has two modes, each uses one tool:
 - **Versioned backup** (uses `bup`): keeps old versions, you can go back to any past backup. Recommended.
 - **Synchronized folders** (uses `rsync`): just a mirror of the folders, no history.
 
-Destination: **TODO, waiting on Arnau** (Cobblestone vs. USB drive). Steps once decided:
+Destination: **Cobblestone** (decided 2026-12-13), but setting it up is postponed: Arnau will do it later together with fixing Seedvault on the phone. For now the script only makes the Backups page show up and work. Steps for later:
 
 1. System Settings > Backups. Tick **Backups Enabled** at the top.
 2. **Add New** plan, give it a name (e.g. "Tessar home").
