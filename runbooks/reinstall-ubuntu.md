@@ -1,40 +1,41 @@
-# Reinstall runbook: Ubuntu (GNOME), Navi or Tessar
+# Ubuntu reinstall runbook (Tessar laptop + Navi desktop, GNOME)
 
-Skeleton. Go straight to the end result. When a step is figured out, write it here as the final working version.
-
-> **TODO:** the old project's one-command setup script (`claude/ubuntu-setup-script.md`, apt + flatpaks) was not imported. Paste it into `scripts/` and link it here.
+Last revised: 2026-12-02. Replaces the Debian/KDE one (`archive/tessar-debian-kde.md`) and the old Fedora setup for Navi. Both machines run the same app set.
 
 ## Before wiping
-- [ ] Check `topics/accounts.md` so you know what to sign back into.
-- [ ] Make sure anything not in Filestuffs/Obsidian Syncthing folders is on Cobblestone.
-- [ ] Navi: big local folders (Ongoing Projects, Downloads, Steam library on SSD) are handled.
+- Check `topics/accounts.md` so you know what to sign back into.
+- Anything not in the Filestuffs/Obsidian Syncthing folders should be on Cobblestone.
 
-## Install
-- [ ] Install **full** (not reduced/minimal) Ubuntu with GNOME. Navi ended up on the minimal install by accident on 2026-12-02.
-- [ ] Navi: Nvidia drivers installed themselves automatically last time. Check they're in.
-- [ ] Apply updates, reboot.
+## 0. Installer
+- Choose the REGULAR installation, not the minimal one (the regular one includes the default GNOME apps: LibreOffice, Calculator, Calendar, etc.). Navi was accidentally installed minimal once and the missing apps were added by hand as flatpaks.
+- Nvidia drivers install themselves automatically on Ubuntu (nothing to do on Navi).
+- Make sure virtualization is enabled in BIOS/UEFI (AMD-V/SVM on Navi, Intel VT-x on Tessar) for KVM.
 
-## Base setup
-- [ ] Install Bazaar from apt (store app; the flatpak doesn't work properly).
-- [ ] Install Syncthing from the software center deb "Start Syncthing". Add Cobblestone by device ID, mark it Introducer. Share Filestuffs and Obsidian.
-- [ ] Password manager first (KeePassXC; Proton Pass in Firefox until the migration is done).
-- [ ] Sign into Firefox (bookmarks sync), add extensions: uBlock Origin, Don't Accept WebP, Video DownloadHelper, Proton Pass.
+## 1. Settings
+- No GNOME/system settings were changed from the defaults. Nothing to reproduce here. The old KDE tweaks (scaling, touchpad, etc.) were NOT carried over.
+- If any setting ever gets changed, log it here.
 
-## Apps
-- [ ] Flatpaks from `topics/apps.md` (one `flatpak install flathub ...` line).
-- [ ] VS Code: add Microsoft's repo, install the .deb, add the Claude Code extension.
-- [ ] Steam (not flatpak). Navi: CS2 etc. on SSD, rest on the HDD under /mnt.
-- [ ] Gear Lever -> Amber AppImage from its GitHub.
-- [ ] Neutron Collider -> Premiere Pro / Photoshop, installer from Cobblestone `archive/Software/Programs`.
-- [ ] GNOME: Tweaks, Extension Manager, GSConnect. Pair with phone and the other computer.
-- [ ] Tessar: Tailscale (QR login from phone, set operator to the user) + Trayscale.
+## 2. Install everything
+- Run `bash scripts/ubuntu-setup.sh` from this repo (keep a copy on Cobblestone). Safe to re-run.
+- It installs: apt packages (flatpak, syncthing, gnome-tweaks, gsconnect, bazaar), KVM/libvirt/virt-manager (apt, user added to libvirt + kvm groups, default NAT network autostarted), Tailscale (official installer), Flathub (user scope) and all flatpaks.
+- It also replaces Ubuntu's Firefox snap with the Firefox flatpak (removes the snap and the firefox stub deb, sets the flatpak as default browser). The snap removal keeps an automatic data snapshot for about 31 days.
+- Bazaar comes from apt, NOT flatpak (the flatpak version doesn't work properly). The apt package is named `bazaar`.
+- virt-manager is from apt, not flatpak, because it needs the system libvirt.
+- Anycubic Slicer Next is no longer needed: OrcaSlicer (flatpak) works with the printer.
 
-## Laptop settings (Tessar)
-Debian/KDE-era values, re-check on GNOME: scaling 125%, faster touchpad, natural scrolling, tap-to-click off, two-finger right click, trackpoint acceleration none, enroll fingerprint.
+## 3. Manual steps after the script
+1. Log out and back in (enables the GSConnect extension and the libvirt/kvm groups).
+2. Tailscale: `sudo tailscale up --qr`, scan from phone, then `sudo tailscale set --operator=$USER`.
+3. Syncthing: open "Start Syncthing" then "Syncthing Web UI". Add Cobblestone by device ID (tick Introducer), accept Filestuffs and Obsidian.
+4. Amber Video Editor (AppImage, https://github.com/baptisterajaut/amber/releases): prefer a 1.x release (2.0 is pre-alpha). Open with Gear Lever, move to app menu. Keep a copy on Cobblestone (archive/Software/Programs).
+5. Sign back in: Thunderbird, Discord, Rufin/Jellyfin, ZapZap (scan QR), Proton VPN, and Firefox (the flatpak Firefox is a NEW profile: sign into Firefox Sync and Proton Pass again).
+6. virt-manager: open it, it should connect to "QEMU/KVM" by itself. VM disk images and ISOs are not backed up by the script; keep ISOs on Cobblestone.
 
-## Accounts
-- [ ] Thunderbird: domain email. Then "Export to Mobile" for K-9 Mail on the phone if needed.
-- [ ] Discord, WhatsApp (ZapZap), Gmail/YouTube, Proton (until migrated).
-
-## After
-- [ ] Log the reinstall in `LOG.md`.
+## Not covered by the Ubuntu script or runbook yet (TODO, ask Arnau)
+These were in the Debian runbook or older notes but nothing says how they're done on Ubuntu:
+- Steam (not a flatpak; Navi: CS2 on SSD, rest on HDD under /mnt).
+- VS Code (Microsoft .deb) + Claude Code extension, and the Claude Code CLI.
+- Adobe via Neutron Collider (AppImage via Gear Lever, Premiere installer from Cobblestone).
+- Thunderbird calendar/contacts via Cobblestone over Tailscale (see the Debian runbook).
+- Firefox extensions: Don't Accept WebP, uBlock Origin, Video DownloadHelper, Proton Pass.
+- Cobblestone SMB share (Dolphin is gone on GNOME; Files probably).

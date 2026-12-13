@@ -5,4 +5,6 @@
 - Runs Syncthing. Receives the "Android Backups" folder (Tokn 2FA backups).
 - `archive/Software/Programs`: Premiere Pro installer, fallback copy of Anycubic Slicer Next.
 - Also a Jellyfin server exists (Rufin and PixelPlayer sync with it); where it runs is not recorded.
-- Hardware, OS, IP/hostname and how to SSH in: **not recorded yet.**
+- SSH: `apv@cobblestone.local` on the LAN, `apv@cobblestone` over Tailscale.
+- Nextcloud calendar/contacts endpoint: `http://cobblestone:30027`, user `apv` (over Tailscale).
+- Hardware and OS: **not recorded yet.**

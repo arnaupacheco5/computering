@@ -6,8 +6,13 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 - `preferences.md` — how Arnau wants help. Follow it.
 - `machines/` — one file per device (Navi, Tessar, phones, Cobblestone NAS).
 - `topics/apps.md` — the app set both computers should have.
-- `runbooks/reinstall-ubuntu.md` — what to do when Arnau says "I'm reinstalling".
+- `runbooks/reinstall-ubuntu.md` — what to do when Arnau says "I'm reinstalling". Uses `scripts/ubuntu-setup.sh`.
 - `LOG.md` — dated log of what was done and fixed.
+
+## Reaching the machines (SSH)
+- User is always `apv`.
+- Hostname is the machine's name: `<name>.local` on the LAN, plain `<name>` over Tailscale. E.g. `ssh apv@navi.local`, `ssh apv@tessar`, `ssh apv@cobblestone`.
+- Whether sshd is actually enabled on each machine: not recorded yet.
 
 ## Rules (short version of preferences.md)
 - **KISS.** The easiest, least messy, most reproducible fix wins. No voodoo.

@@ -11,11 +11,15 @@ Main work computer. User `apv@navi`. Has had many names as hardware upgrades cha
 - Monitors: 22" 1080p 75 Hz + 27" 4K at 1.5x scaling (4K is primary)
 - Network: wired; computer forced to 1 Gbps (see `topics/network.md`)
 
+## Access
+- SSH: `apv@navi.local` on the LAN, `apv@navi` over Tailscale.
+
 ## Current OS
 - **Ubuntu (GNOME)**, installed 2026-12-02, replacing Fedora 44 KDE.
 - Accidentally installed the **reduced/minimal** Ubuntu, so many flatpaks on Navi are experiments or stand-ins for missing default apps. A pasted flatpak list from Navi is NOT a keep list; `topics/apps.md` is.
 - Nvidia drivers installed themselves automatically on Ubuntu.
-- Setup script: was `claude/ubuntu-setup-script.md` in the old project. **Not imported, see `runbooks/reinstall-ubuntu.md`.**
+- Set up with `scripts/ubuntu-setup.sh` (see `runbooks/reinstall-ubuntu.md`). No GNOME settings changed from defaults; old KDE tweaks not carried over.
+- KVM/libvirt/virt-manager installed (needs virtualization enabled in BIOS/UEFI).
 
 ## Apps
 Same set as Tessar, see `topics/apps.md`. Navi-specific notes:

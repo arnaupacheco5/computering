@@ -3,11 +3,12 @@
 Dated log of what was done and fixed. Newest first. Keep adding to it.
 
 ## 2026-12-13
-- Moved the old Claude project notes into this repo (machines/, topics/, runbooks/, preferences.md, CLAUDE.md).
+- Moved the old Claude project notes into this repo (machines/, topics/, runbooks/, preferences.md, CLAUDE.md), plus the Ubuntu setup script (`scripts/ubuntu-setup.sh`, v7) and both runbooks (Debian one archived).
+- Recorded SSH access: user `apv`, `<name>.local` on LAN, `<name>` over Tailscale.
 
 ## 2026-12-02
 - Installed Ubuntu (GNOME) on Navi (replacing Fedora 44 KDE) and on Tessar (replacing Debian 13 + KDE). Navi got the minimal Ubuntu by accident. Nvidia drivers installed themselves on Navi.
-- Added on both: ZapZap, Amber (AppImage via Gear Lever), Planify, GNOME Tweaks, Pika Backup, Syncthing Tray, Trayscale, Extension Manager, GSConnect. Bazaar from apt, Syncthing from the deb.
+- Set both up with `scripts/ubuntu-setup.sh` v7: apt basics, Bazaar, KVM/virt-manager, Tailscale, all flatpaks (user scope), Firefox snap swapped for the flatpak, GSConnect. Amber AppImage by hand.
 - Printer now works in OrcaSlicer, Anycubic Slicer Next dropped.
 
 ## 2026-11-24
