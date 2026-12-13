@@ -1,0 +1,31 @@
+# Shared flatpak list: the app set BOTH computers keep (Tessar + Navi).
+# Read by scripts/ubuntu-setup.sh and scripts/fedora-kde-setup.sh, so change it HERE only
+# (and in topics/apps.md). One Flathub ID per line, '#' starts a comment.
+# Desktop-specific extras (e.g. GNOME's Extension Manager) live in the distro script instead.
+
+# --- utilities ---
+it.mijorus.gearlever                # Gear Lever (AppImages, e.g. Amber)
+org.gnome.World.PikaBackup          # Pika Backup (unused for now)
+io.github.martchus.syncthingtray    # Syncthing Tray
+dev.deedles.Trayscale               # Trayscale (Tailscale tray)
+io.github.alainm23.planify          # Planify (tasks)
+
+# --- apps ---
+com.rtosta.zapzap                   # ZapZap (WhatsApp)
+com.orcaslicer.OrcaSlicer           # OrcaSlicer (replaces Anycubic Slicer Next)
+org.qbittorrent.qBittorrent
+io.github.shiftey.Desktop           # GitHub Desktop
+com.protonvpn.www                   # Proton VPN
+fr.handbrake.ghb                    # HandBrake
+io.github.wartybix.Constrict        # Constrict (video compressor)
+org.mozilla.firefox                 # Firefox (replaces the distro snap/RPM)
+org.mozilla.thunderbird
+md.obsidian.Obsidian
+app.rufin.rufin                     # Rufin (Jellyfin music)
+com.discordapp.Discord
+org.filezillaproject.Filezilla
+org.audacityteam.Audacity
+com.obsproject.Studio
+org.gimp.GIMP
+org.kde.kdenlive
+org.keepassxc.KeePassXC

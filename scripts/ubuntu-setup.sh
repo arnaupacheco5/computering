@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
-# Ubuntu setup - run on BOTH Tessar (laptop) and Navi (desktop) so they match.
-# Run with:  bash ubuntu-setup.sh
+# Ubuntu (GNOME) setup - Navi (desktop). Tessar moved to Fedora KDE on 2026-12-13: use fedora-kde-setup.sh there.
+# Run with:  bash scripts/ubuntu-setup.sh
 # Safe to re-run: anything already installed is skipped.
-# Last revised: 2026-12-02 (v7, idempotency-checked: every step checks state before acting)
+# Last revised: 2026-12-13 (v8: flatpak list moved to scripts/flatpaks.txt, shared with Fedora KDE)
+# Needs scripts/flatpaks.txt next to it (clone/download the whole scripts/ folder).
 
 set -u
+
+# Shared flatpak list (checked up front so nothing half-runs without it)
+LIST="$(dirname "$(readlink -f "$0")")/flatpaks.txt"
+if [ ! -f "$LIST" ]; then
+  echo "!! $LIST not found - run this from the repo (scripts/ folder), not a lone copy."
+  exit 1
+fi
 
 echo "=== 1/4  apt packages ==="
 sudo apt update
@@ -48,35 +56,10 @@ fi
 echo "=== 3/4  Flathub + flatpaks (user scope, like your current setup) ==="
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-FLATPAKS=(
-  # --- utilities ---
-  it.mijorus.gearlever                # Gear Lever (AppImages, e.g. Amber)
-  com.mattjakeman.ExtensionManager    # Extension Manager
-  org.gnome.World.PikaBackup          # Pika Backup (unused for now)
-  io.github.martchus.syncthingtray    # Syncthing Tray
-  dev.deedles.Trayscale               # Trayscale (Tailscale tray)
-  io.github.alainm23.planify          # Planify (tasks)
-
-  # --- apps ---
-  com.rtosta.zapzap                   # ZapZap (WhatsApp)
-  com.orcaslicer.OrcaSlicer           # OrcaSlicer (replaces Anycubic Slicer Next)
-  org.qbittorrent.qBittorrent
-  io.github.shiftey.Desktop           # GitHub Desktop
-  com.protonvpn.www                   # Proton VPN
-  fr.handbrake.ghb                    # HandBrake
-  io.github.wartybix.Constrict        # Constrict (video compressor)
-  org.mozilla.firefox                 # Firefox (replaces the Ubuntu snap)
-  org.mozilla.thunderbird
-  md.obsidian.Obsidian
-  app.rufin.rufin                     # Rufin (Jellyfin music)
-  com.discordapp.Discord
-  org.filezillaproject.Filezilla
-  org.audacityteam.Audacity
-  com.obsproject.Studio
-  org.gimp.GIMP
-  org.kde.kdenlive
-  org.keepassxc.KeePassXC
-)
+# The app list is shared with the Fedora script: scripts/flatpaks.txt (keep this file next to it).
+# GNOME-only extras are added here.
+mapfile -t FLATPAKS < "$LIST"
+FLATPAKS+=(com.mattjakeman.ExtensionManager)   # Extension Manager (GNOME only)
 
 FAILED=()
 for line in "${FLATPAKS[@]}"; do

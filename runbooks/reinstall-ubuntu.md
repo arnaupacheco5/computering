@@ -1,4 +1,6 @@
-# Ubuntu reinstall runbook (Tessar laptop + Navi desktop, GNOME)
+# Ubuntu reinstall runbook (Navi desktop, GNOME)
+
+> Tessar moved to Fedora KDE on 2026-12-13: see `reinstall-fedora-kde.md`. This was used for both machines 2026-12-02 to 2026-12-13.
 
 Last revised: 2026-12-02. Replaces the Debian/KDE one (`archive/tessar-debian-kde.md`) and the old Fedora setup for Navi. Both machines run the same app set.
 
@@ -16,7 +18,7 @@ Last revised: 2026-12-02. Replaces the Debian/KDE one (`archive/tessar-debian-kd
 - If any setting ever gets changed, log it here.
 
 ## 2. Install everything
-- Run `bash scripts/ubuntu-setup.sh` from this repo (keep a copy on Cobblestone). Safe to re-run.
+- Run `bash scripts/ubuntu-setup.sh` from this repo (keep a copy on Cobblestone, together with `scripts/flatpaks.txt`, which it reads). Safe to re-run.
 - It installs: apt packages (flatpak, syncthing, gnome-tweaks, gsconnect, bazaar), KVM/libvirt/virt-manager (apt, user added to libvirt + kvm groups, default NAT network autostarted), Tailscale (official installer), Flathub (user scope) and all flatpaks.
 - It also replaces Ubuntu's Firefox snap with the Firefox flatpak (removes the snap and the firefox stub deb, sets the flatpak as default browser). The snap removal keeps an automatic data snapshot for about 31 days.
 - Bazaar comes from apt, NOT flatpak (the flatpak version doesn't work properly). The apt package is named `bazaar`.

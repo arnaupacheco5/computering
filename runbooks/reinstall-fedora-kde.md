@@ -1,0 +1,61 @@
+# Fedora KDE reinstall runbook (Tessar laptop)
+
+Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still Ubuntu GNOME (`reinstall-ubuntu.md`). Both keep the same app set: the flatpak list lives in `scripts/flatpaks.txt` and both setup scripts read it.
+
+## Before wiping
+- Check `topics/accounts.md` so you know what to sign back into.
+- Anything not in the Filestuffs/Obsidian Syncthing folders should be on Cobblestone.
+
+## 0. Installer
+- Fedora KDE Plasma Desktop edition. Fedora version installed on 2026-12-13: **not recorded** (TODO).
+- Set the hostname to `tessar` so `apv@tessar.local` works (check with `hostnamectl`; fix with `sudo hostnamectl hostname tessar`).
+- Make sure Intel VT-x is enabled in BIOS/UEFI for KVM.
+
+## 1. Settings
+- Nothing changed from defaults yet. If any setting gets changed, log it here.
+- For reference, the old Debian KDE tweaks (NOT re-applied unless Arnau says so): scaling 125%, faster touchpad, natural scrolling, tap-to-click off, two-finger right click, trackpoint acceleration none, fingerprint enrolled. See `archive/tessar-debian-kde.md`.
+
+## 2. Install everything
+- `git clone https://github.com/arnaupacheco5/computering && bash computering/scripts/fedora-kde-setup.sh` (as your user, not sudo). Safe to re-run. Needs `scripts/flatpaks.txt` next to it.
+- What it does:
+  - dnf: flatpak, KDE Connect, Syncthing, **Kup (`kup-backup`) + `bup` + `rsync`** for the Backups page, `cifs-utils` (to mount Cobblestone).
+  - Syncthing as a systemd user service (starts at login on its own; no "Start Syncthing" launcher needed).
+  - KVM: `@virtualization` group + swtpm, libvirt sockets, user in `libvirt` group, default NAT network autostarted, `virt-host-validate` check. Don't enable the old `libvirtd.service` on Fedora.
+  - Steam from **RPM Fusion nonfree** via dnf (enables RPM Fusion free+nonfree first). Not flatpak.
+  - Tailscale (official installer).
+  - Flathub (user scope) + every flatpak in `scripts/flatpaks.txt`.
+  - Swaps Fedora's Firefox RPM for the Firefox flatpak (same as Navi), only after the flatpak is installed.
+- Dropped vs. Ubuntu: GNOME Tweaks, GSConnect, Extension Manager (KDE Connect is built in), Bazaar (Discover is KDE's store; Bazaar isn't packaged for Fedora anyway).
+
+## 3. Manual steps after the script
+1. Log out and back in (libvirt group).
+2. Tailscale: `sudo tailscale up --qr`, scan from phone, then `sudo tailscale set --operator=$USER`.
+3. Syncthing: open Syncthing Tray (or http://127.0.0.1:8384). Add Cobblestone by device ID (tick Introducer), accept Filestuffs and Obsidian.
+4. KDE Connect: System Settings > KDE Connect, pair with Navi and the phone.
+5. Backups (Kup), see section 4.
+6. Amber Video Editor (AppImage, https://github.com/baptisterajaut/amber/releases): prefer 1.x. Open with Gear Lever, move to app menu. Copy on Cobblestone (archive/Software/Programs).
+7. Sign back in: Thunderbird, Discord, Rufin/Jellyfin, ZapZap (scan QR), Proton VPN, Steam, Firefox (new flatpak profile: Firefox Sync + Proton Pass).
+8. virt-manager: should connect to "QEMU/KVM" by itself.
+
+## 4. Backups with Kup (System Settings > Backups)
+Kup has two modes, each uses one tool:
+- **Versioned backup** (uses `bup`): keeps old versions, you can go back to any past backup. Recommended.
+- **Synchronized folders** (uses `rsync`): just a mirror of the folders, no history.
+
+Destination: **TODO, waiting on Arnau** (Cobblestone vs. USB drive). Steps once decided:
+
+1. System Settings > Backups. Tick **Backups Enabled** at the top.
+2. **Add New** plan, give it a name (e.g. "Tessar home").
+3. **Backup Type**: Versioned backup.
+4. **Sources**: tick your home folder, then untick the junk (TODO confirm with Arnau): `.cache`, `Downloads`, `.local/share/Steam`, `.local/share/libvirt` (VM disks), `.var/app/*/cache`. Filestuffs/Obsidian can stay ticked (cheap, gives history) or be unticked since Syncthing already has them.
+5. **Destination**:
+   - USB drive: choose "External Storage" and pick the drive while it's plugged in. Kup runs when it's connected.
+   - Cobblestone: choose "Filesystem Path" and pick the mounted share folder (see below).
+6. **Schedule**: "Active usage time" ~1 hour, or "Interval" daily. Tick "Ask for confirmation" off.
+7. **Advanced**: tick "Verify integrity" and "Generate recovery information" (versioned mode only).
+8. Apply. The Kup icon in the system tray shows status; right-click > "Save new backup now" to run one by hand. Restore with right-click > "Show files".
+
+Mounting Cobblestone for Kup (Kup needs a real folder, not a Dolphin `smb://` link). TODO once share name and SMB user are known:
+- Credentials file `/etc/cobblestone-smb` (mode 600) with `username=...` and `password=...`.
+- `/etc/fstab` line: `//cobblestone/<share> /mnt/cobblestone cifs credentials=/etc/cobblestone-smb,uid=apv,gid=apv,nofail,_netdev,x-systemd.automount,x-systemd.idle-timeout=300 0 0`
+- `sudo mkdir -p /mnt/cobblestone && sudo systemctl daemon-reload`, then Kup destination `/mnt/cobblestone/Backups/Tessar`.

@@ -15,5 +15,6 @@ Technically I should hide some of the stuff here because it tells you exactly wh
 | `machines/` | Navi (desktop), Tessar (laptop), phones, Cobblestone (NAS) |
 | `topics/apps.md` | app set both computers keep in sync |
 | `topics/` | accounts, storage/sync, network, video editing |
-| `runbooks/reinstall-ubuntu.md` | "I'm reinstalling" steps |
+| `runbooks/` | "I'm reinstalling" steps (Ubuntu for Navi, Fedora KDE for Tessar) |
+| `scripts/` | setup scripts + shared `flatpaks.txt` |
 | `LOG.md` | what was done, by date |
