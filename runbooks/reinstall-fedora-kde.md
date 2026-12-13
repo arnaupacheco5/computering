@@ -23,6 +23,8 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
   - Syncthing as a systemd user service (starts at login on its own; no "Start Syncthing" launcher needed).
   - KVM: `@virtualization` group + swtpm, libvirt sockets, user in `libvirt` group, default NAT network autostarted, `virt-host-validate` check. Don't enable the old `libvirtd.service` on Fedora.
   - Steam from **RPM Fusion nonfree** via dnf (enables RPM Fusion free+nonfree first). Not flatpak.
+  - VS Code from Microsoft's RPM repo (`/etc/yum.repos.d/vscode.repo`), updates come with normal system updates.
+  - Merkuro (KDE calendar) via dnf, since Fedora KDE ships no calendar app.
   - Tailscale (official installer).
   - Flathub (user scope) + every flatpak in `scripts/flatpaks.txt`.
   - Swaps Fedora's Firefox RPM for the Firefox flatpak (same as Navi), only after the flatpak is installed.
@@ -36,8 +38,9 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
 4. KDE Connect: System Settings > KDE Connect, pair with Navi and the phone.
 5. Backups (Kup), see section 4.
 6. Amber Video Editor (AppImage, https://github.com/baptisterajaut/amber/releases): prefer 1.x. Open with Gear Lever, move to app menu. Copy on Cobblestone (archive/Software/Programs).
-7. Sign back in: Thunderbird, Discord, Rufin/Jellyfin, ZapZap (scan QR), Proton VPN, Steam, Firefox (new flatpak profile: Firefox Sync + Proton Pass).
-8. virt-manager: should connect to "QEMU/KVM" by itself.
+7. VS Code: install the Claude Code extension (Ctrl+Shift+X, "Claude Code" by Anthropic) and the CLI (`curl -fsSL https://claude.ai/install.sh | bash`), as in `archive/tessar-debian-kde.md`.
+8. Sign back in: Thunderbird, Discord, Rufin/Jellyfin, ZapZap (scan QR), Proton VPN, Steam, Firefox (new flatpak profile: Firefox Sync + Proton Pass).
+9. virt-manager: should connect to "QEMU/KVM" by itself.
 
 ## 4. Backups with Kup (System Settings > Backups)
 Kup has two modes, each uses one tool:

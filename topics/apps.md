@@ -41,6 +41,8 @@ Navi: Ubuntu (GNOME) since 2026-12-02. Tessar: Fedora KDE since 2026-12-13 (was 
 | Tweaks | GNOME Tweaks (apt) | n/a |
 | KVM / virt-manager | apt packages below | `@virtualization` group + `swtpm` |
 | Steam | not scripted (TODO) | `steam` dnf from RPM Fusion nonfree |
+| Calendar | GNOME Calendar (default) | Merkuro (`merkuro` dnf) |
+| VS Code | Microsoft .deb (not scripted, TODO) | Microsoft RPM repo, scripted |
 | Backups | Pika Backup flatpak (unused) | Kup = System Settings > Backups (`kup-backup` + `bup` + `rsync`) |
 | Tailscale | official installer | official installer |
 

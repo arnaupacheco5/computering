@@ -3,7 +3,7 @@
 # Same app set as Navi: the flatpak list is shared with ubuntu-setup.sh via scripts/flatpaks.txt.
 # Run with:  bash scripts/fedora-kde-setup.sh     (as your normal user, NOT with sudo; it asks for sudo itself)
 # Safe to re-run: anything already installed/enabled is skipped.
-# Last revised: 2026-12-13 (v2: taskbar pins)
+# Last revised: 2026-12-13 (v3: taskbar pins, VS Code, Merkuro calendar)
 
 set -u
 
@@ -21,7 +21,8 @@ echo "=== 1/7  dnf packages ==="
 #   bup   = engine for Kup's "versioned backup" mode (keeps history)
 #   rsync = engine for Kup's "synchronized folder" mode (plain mirror)
 # cifs-utils = lets the system mount Cobblestone's SMB share as a normal folder (needed for Kup -> NAS).
-sudo dnf install -y flatpak kde-connect syncthing kup-backup bup rsync cifs-utils
+# merkuro = KDE's calendar app (Fedora KDE doesn't ship one; Navi's GNOME has GNOME Calendar).
+sudo dnf install -y flatpak kde-connect syncthing kup-backup bup rsync cifs-utils merkuro
 
 echo "=== 2/7  Syncthing (runs in the background for your user) ==="
 if systemctl --user is-enabled syncthing.service >/dev/null 2>&1; then
@@ -57,6 +58,25 @@ else
   echo "RPM Fusion already enabled, skipping."
 fi
 sudo dnf install -y steam || echo "!! Steam failed to install, tell Claude"
+
+echo "=== 4b/7  VS Code (Microsoft's RPM repo, NOT flatpak: the flatpak is sandboxed away from your tools) ==="
+if [ ! -f /etc/yum.repos.d/vscode.repo ]; then
+  sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+  sudo tee /etc/yum.repos.d/vscode.repo >/dev/null <<'REPO'
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+autorefresh=1
+type=rpm-md
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+REPO
+else
+  echo "VS Code repo already added, skipping."
+fi
+sudo dnf install -y code || echo "!! VS Code failed to install, tell Claude"
+# Claude Code extension + CLI: still manual, see the runbook.
 
 echo "=== 5/7  Tailscale (official installer) ==="
 if ! command -v tailscale >/dev/null 2>&1; then

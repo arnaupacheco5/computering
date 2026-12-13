@@ -8,13 +8,13 @@ Arnau's pinned apps, in this order (given 2026-12-13). On KDE, `scripts/kde-task
 4. Discover / app store
 5. Firefox
 6. Thunderbird
-7. Calendar, if present (KDE: Merkuro Calendar, not installed by default and not in the app set)
+7. Calendar (KDE: Merkuro Calendar, installed by the Fedora script)
 8. Obsidian
 9. Rufin
 10. ZapZap
 11. Discord
 12. Steam
-13. VS Code (not scripted on Tessar yet, TODO)
+13. VS Code
 14. Audacity
 15. Premiere Pro (not installed yet; add its .desktop name to `kde-taskbar.sh` once it is)
 16. GIMP
