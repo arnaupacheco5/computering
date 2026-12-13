@@ -7,7 +7,7 @@ You can use this for whatever you want, it's public domain. Couldn't care less. 
 
 I leave this public so I can easily download it.
 
-
+Technically I should hide some of the stuff here because it tells you exactly what to target here if you want to hack me. But does it really matter? Security through obscurity isn't real anyways. 
 | Path | What |
 |---|---|
 | `CLAUDE.md` | how Claude should work here |
