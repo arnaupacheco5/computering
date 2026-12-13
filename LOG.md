@@ -4,6 +4,7 @@ Dated log of what was done and fixed. Newest first. Keep adding to it.
 
 ## 2026-12-13
 - Tessar reinstalled with Fedora KDE (by Arnau). Added `scripts/fedora-kde-setup.sh` and `runbooks/reinstall-fedora-kde.md`: dnf instead of apt, Steam via dnf from RPM Fusion nonfree, `@virtualization` for KVM, Kup backups (`kup-backup` + `bup` + `rsync`; Fedora doesn't preinstall Kup, Debian did), Firefox RPM swapped for the flatpak, GNOME bits dropped (KDE Connect built in). Kup backups will go to Cobblestone, but that's postponed until Seedvault on the phone gets fixed too.
+- Taskbar pin list recorded (`topics/taskbar.md`) and scripted for KDE (`scripts/kde-taskbar.sh`, called by the Fedora script).
 - Flatpak list moved to `scripts/flatpaks.txt`, shared by the Ubuntu (v8) and Fedora scripts so the app set can't drift. Extension Manager stays Ubuntu-only.
 - Moved the old Claude project notes into this repo (machines/, topics/, runbooks/, preferences.md, CLAUDE.md), plus the Ubuntu setup script (`scripts/ubuntu-setup.sh`, v7) and both runbooks (Debian one archived).
 - Recorded SSH access: user `apv`, `<name>.local` on LAN, `<name>` over Tailscale.

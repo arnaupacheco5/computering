@@ -26,6 +26,7 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
   - Tailscale (official installer).
   - Flathub (user scope) + every flatpak in `scripts/flatpaks.txt`.
   - Swaps Fedora's Firefox RPM for the Firefox flatpak (same as Navi), only after the flatpak is installed.
+  - Pins the taskbar apps (`scripts/kde-taskbar.sh`, list in `topics/taskbar.md`). Re-run that script alone after installing VS Code/Premiere so they get pinned too.
 - Dropped vs. Ubuntu: GNOME Tweaks, GSConnect, Extension Manager (KDE Connect is built in), Bazaar (Discover is KDE's store; Bazaar isn't packaged for Fedora anyway).
 
 ## 3. Manual steps after the script

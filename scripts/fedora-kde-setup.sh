@@ -3,7 +3,7 @@
 # Same app set as Navi: the flatpak list is shared with ubuntu-setup.sh via scripts/flatpaks.txt.
 # Run with:  bash scripts/fedora-kde-setup.sh     (as your normal user, NOT with sudo; it asks for sudo itself)
 # Safe to re-run: anything already installed/enabled is skipped.
-# Last revised: 2026-12-13 (v1)
+# Last revised: 2026-12-13 (v2: taskbar pins)
 
 set -u
 
@@ -14,7 +14,7 @@ if [ ! -f "$LIST" ]; then
   exit 1
 fi
 
-echo "=== 1/6  dnf packages ==="
+echo "=== 1/7  dnf packages ==="
 # flatpak + KDE Connect already ship with Fedora KDE; listed so a re-run fixes them if missing.
 # syncthing: dnf, NOT flatpak (the flatpak can't reach other apps' data, e.g. Minecraft worlds).
 # kup-backup = the "Backups" page in System Settings (Fedora doesn't preinstall it, Debian did).
@@ -23,14 +23,14 @@ echo "=== 1/6  dnf packages ==="
 # cifs-utils = lets the system mount Cobblestone's SMB share as a normal folder (needed for Kup -> NAS).
 sudo dnf install -y flatpak kde-connect syncthing kup-backup bup rsync cifs-utils
 
-echo "=== 2/6  Syncthing (runs in the background for your user) ==="
+echo "=== 2/7  Syncthing (runs in the background for your user) ==="
 if systemctl --user is-enabled syncthing.service >/dev/null 2>&1; then
   echo "Syncthing user service already enabled, skipping."
 else
   systemctl --user enable --now syncthing.service
 fi
 
-echo "=== 3/6  KVM / libvirt / virt-manager ==="
+echo "=== 3/7  KVM / libvirt / virt-manager ==="
 # virt-manager from dnf, not flatpak: it must talk to the system libvirt.
 # @virtualization = qemu-kvm, libvirt, virt-manager, virt-install, virt-viewer, UEFI firmware.
 sudo dnf install -y @virtualization
@@ -47,7 +47,7 @@ sudo virsh net-start default 2>/dev/null || true
 echo "--- KVM check - the 'hardware virtualization' line should say PASS"
 sudo virt-host-validate qemu || echo "!! If hardware virtualization FAILs: enable Intel VT-x in BIOS/UEFI"
 
-echo "=== 4/6  Steam (RPM via RPM Fusion nonfree, NOT flatpak) ==="
+echo "=== 4/7  Steam (RPM via RPM Fusion nonfree, NOT flatpak) ==="
 # Flatpak Steam needs manual access to external drives and isn't officially supported.
 if ! rpm -q rpmfusion-free-release rpmfusion-nonfree-release >/dev/null 2>&1; then
   sudo dnf install -y \
@@ -58,14 +58,14 @@ else
 fi
 sudo dnf install -y steam || echo "!! Steam failed to install, tell Claude"
 
-echo "=== 5/6  Tailscale (official installer) ==="
+echo "=== 5/7  Tailscale (official installer) ==="
 if ! command -v tailscale >/dev/null 2>&1; then
   curl -fsSL https://tailscale.com/install.sh | sh
 else
   echo "Tailscale already installed, skipping."
 fi
 
-echo "=== 6/6  Flathub + flatpaks (user scope, same as Navi) ==="
+echo "=== 6/7  Flathub + flatpaks (user scope, same as Navi) ==="
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 mapfile -t FLATPAKS < "$LIST"
 # (no KDE-only flatpak extras: KDE Connect and Kup are built in / dnf)
@@ -84,7 +84,7 @@ for line in "${FLATPAKS[@]}"; do
   fi
 done
 
-echo "=== 6b/6  Replace Fedora's Firefox RPM with the flatpak (same Firefox as Navi) ==="
+echo "=== 6b/7  Replace Fedora's Firefox RPM with the flatpak (same Firefox as Navi) ==="
 # Only remove the RPM once the flatpak is really installed, so you are never browser-less.
 if flatpak info --user org.mozilla.firefox >/dev/null 2>&1; then
   if rpm -q firefox >/dev/null 2>&1; then
@@ -96,6 +96,9 @@ if flatpak info --user org.mozilla.firefox >/dev/null 2>&1; then
 else
   echo "!! Firefox flatpak is not installed, so the RPM was left alone."
 fi
+
+echo "=== 7/7  Taskbar pins (scripts/kde-taskbar.sh) ==="
+bash "$(dirname "$(readlink -f "$0")")/kde-taskbar.sh"
 
 echo
 echo "================ DONE ================"

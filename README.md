@@ -14,7 +14,7 @@ Technically I should hide some of the stuff here because it tells you exactly wh
 | `preferences.md` | how Arnau wants help |
 | `machines/` | Navi (desktop), Tessar (laptop), phones, Cobblestone (NAS) |
 | `topics/apps.md` | app set both computers keep in sync |
-| `topics/` | accounts, storage/sync, network, video editing |
+| `topics/` | accounts, storage/sync, network, video editing, taskbar pins |
 | `runbooks/` | "I'm reinstalling" steps (Ubuntu for Navi, Fedora KDE for Tessar) |
 | `scripts/` | setup scripts + shared `flatpaks.txt` |
 | `LOG.md` | what was done, by date |
