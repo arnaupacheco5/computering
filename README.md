@@ -1,6 +1,12 @@
 # computering
 
-Computer setup and configuration automation. Source of truth for Arnau's machines.
+Computer setup and configuration automation. Source of truth for my machines.
+I've vibecoded about 99,99999% of everything in this repo. Why? Because this is not for you. I don't give a fuck that it's vibecoded and that everything was not even co-authored, it was unapologetically written by Claude. 
+
+You can use this for whatever you want, it's public domain. Couldn't care less. It's just claude markdown files and shell scripts that hopefully work. Executing them should apply the configuration I have for my computers.
+
+I leave this public so I can easily download it.
+
 
 | Path | What |
 |---|---|
