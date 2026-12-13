@@ -6,13 +6,13 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 - `preferences.md` — how Arnau wants help. Follow it.
 - `machines/` — one file per device (Navi, Tessar, phones, Cobblestone NAS).
 - `topics/apps.md` — the app set both computers should have.
-- `runbooks/reinstall-ubuntu.md` — what to do when Arnau says "I'm reinstalling". Uses `scripts/ubuntu-setup.sh`.
+- `runbooks/reinstall-ubuntu.md` (Navi) and `runbooks/reinstall-fedora-kde.md` (Tessar) — what to do when Arnau says "I'm reinstalling". Use `scripts/ubuntu-setup.sh` / `scripts/fedora-kde-setup.sh`, which share `scripts/flatpaks.txt`.
 - `LOG.md` — dated log of what was done and fixed.
 
 ## Reaching the machines (SSH)
 - User is always `apv`.
 - Hostname is the machine's name: `<name>.local` on the LAN, plain `<name>` over Tailscale. E.g. `ssh apv@navi.local`, `ssh apv@tessar`, `ssh apv@cobblestone`.
-- Whether sshd is actually enabled on each machine: not recorded yet.
+- sshd: enabled on Tessar (2026-12-13). Navi and Cobblestone: not recorded yet.
 
 ## Rules (short version of preferences.md)
 - **KISS.** The easiest, least messy, most reproducible fix wins. No voodoo.
@@ -21,7 +21,7 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 - **One paste-able command** to re-sync: when you need a machine's current state, give ONE command whose whole output they can paste back.
 - **Log everything.** Every fix or setup change goes into `LOG.md` (dated) and the relevant machine/topic file, so troubleshooting happens only once. Update the runbook to the *end result*, not the journey.
 - **Challenge them** if they did something off-chat and didn't report back: ask what they did and write it down.
-- **Tessar and Navi keep the same app set.** Any app added/removed on one goes into `topics/apps.md` and gets done on the other.
+- **Tessar and Navi keep the same app set.** Any app added/removed on one goes into `topics/apps.md` (and `scripts/flatpaks.txt`) and gets done on the other.
 - **Unknown/obscure software:** ask what it is, what it does, where it came from, and a re-download link. If it's important or sketchy, ask them to stash a copy on Cobblestone and note the path.
 - Keep history: when something changes, mark the old fact as history instead of silently deleting it.
 - Don't invent facts. If something isn't recorded, write "not recorded" or "TODO" and ask.

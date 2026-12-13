@@ -1,14 +1,14 @@
 # App set (Navi + Tessar)
 
-Both computers should always have the same app set. This is the keep list; `scripts/ubuntu-setup.sh` installs it. Anything installed that isn't here is junk/experiments and doesn't matter. **When adding/removing an app, change it here AND in the script.**
+Both computers should always have the same app set. This is the keep list. The flatpaks are in ONE shared file, `scripts/flatpaks.txt`, read by both `scripts/ubuntu-setup.sh` (Navi) and `scripts/fedora-kde-setup.sh` (Tessar). Anything installed that isn't here is junk/experiments and doesn't matter. **When adding/removing an app, change it here AND in `scripts/flatpaks.txt` (or the distro script for non-flatpaks).**
 
-Both run Ubuntu (GNOME) since 2026-12-02.
+Navi: Ubuntu (GNOME) since 2026-12-02. Tessar: Fedora KDE since 2026-12-13 (was Ubuntu GNOME 2026-12-02 to 2026-12-13).
 
 ## Flatpaks (Flathub, user scope)
 | App | Flatpak ID | Notes |
 |---|---|---|
 | Gear Lever | `it.mijorus.gearlever` | AppImages (e.g. Amber) |
-| Extension Manager | `com.mattjakeman.ExtensionManager` | |
+| Extension Manager | `com.mattjakeman.ExtensionManager` | GNOME only (Navi); added by the Ubuntu script, not in `flatpaks.txt` |
 | Pika Backup | `org.gnome.World.PikaBackup` | unused for now |
 | Syncthing Tray | `io.github.martchus.syncthingtray` | |
 | Trayscale | `dev.deedles.Trayscale` | Tailscale tray |
@@ -20,7 +20,7 @@ Both run Ubuntu (GNOME) since 2026-12-02.
 | Proton VPN | `com.protonvpn.www` | |
 | HandBrake | `fr.handbrake.ghb` | |
 | Constrict | `io.github.wartybix.Constrict` | video compressor |
-| Firefox | `org.mozilla.firefox` | replaces the Ubuntu snap (script removes the snap) |
+| Firefox | `org.mozilla.firefox` | replaces the Ubuntu snap / Fedora RPM (scripts remove those once the flatpak is in) |
 | Thunderbird | `org.mozilla.thunderbird` | domain email |
 | Obsidian | `md.obsidian.Obsidian` | syncs via Syncthing |
 | Rufin | `app.rufin.rufin` | Jellyfin music (old notes/Debian runbook said `io.github.screwys.Rufin`, wrong) |
@@ -32,7 +32,21 @@ Both run Ubuntu (GNOME) since 2026-12-02.
 | Kdenlive | `org.kde.kdenlive` | video editing |
 | KeePassXC | `org.keepassxc.KeePassXC` | master password, no fingerprint on Linux |
 
-## apt / other, on purpose
+## Distro packages / other, on purpose
+| What | Ubuntu (Navi) | Fedora KDE (Tessar) |
+|---|---|---|
+| Syncthing | `syncthing` apt ("Start Syncthing" launcher) | `syncthing` dnf, systemd user service |
+| Phone/desktop link | GSConnect (apt) | KDE Connect (built in, `kde-connect`) |
+| App store | Bazaar (apt) | Discover (built in) |
+| Tweaks | GNOME Tweaks (apt) | n/a |
+| KVM / virt-manager | apt packages below | `@virtualization` group + `swtpm` |
+| Steam | not scripted (TODO) | `steam` dnf from RPM Fusion nonfree |
+| Calendar | GNOME Calendar (default) | Merkuro (`merkuro` dnf) |
+| VS Code | Microsoft .deb (not scripted, TODO) | Microsoft RPM repo, scripted |
+| Backups | Pika Backup flatpak (unused) | Kup = System Settings > Backups (`kup-backup` + `bup` + `rsync`) |
+| Tailscale | official installer | official installer |
+
+Details (Ubuntu unless noted):
 - **Syncthing** (`syncthing` apt: gives "Start Syncthing" + "Syncthing Web UI"). Not flatpak: it can't reach other apps' data (e.g. Minecraft worlds).
 - **Bazaar** (`bazaar` apt): store app; the flatpak version doesn't work properly.
 - **GNOME Tweaks**, **GSConnect** (`gnome-tweaks`, `gnome-shell-extension-gsconnect` apt). GSConnect is the only GNOME extension.
@@ -41,7 +55,7 @@ Both run Ubuntu (GNOME) since 2026-12-02.
 - **Amber Video Editor** (Olive fork): AppImage from https://github.com/baptisterajaut/amber/releases, prefer 1.x (2.0 is pre-alpha), via Gear Lever. Copy on Cobblestone.
 
 ## Wanted but not in the Ubuntu script (TODO: confirm how/whether they're installed now)
-- **Steam**: not a flatpak (flatpak needs manual access to external drives, not officially supported).
+- **Steam**: not a flatpak (flatpak needs manual access to external drives, not officially supported). Tessar/Fedora: scripted via dnf + RPM Fusion since 2026-12-13. Navi/Ubuntu: still TODO.
 - **VS Code**: Microsoft's .deb (adds its own apt repo) + Claude Code extension. Plus the Claude Code CLI.
 - **Premiere Pro / Photoshop**: Wine via Neutron Collider AppImage (neutronproject.org) through Gear Lever, installer from Cobblestone `archive/Software/Programs`.
 

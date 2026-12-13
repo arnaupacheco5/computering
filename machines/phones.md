@@ -15,3 +15,4 @@ Pebble watch app, KDE Connect, K-9 Mail (domain email), Proton Mail (leaving Pro
 - Tokn exports backups to the Syncthing folder "Android Backups", which syncs to Cobblestone.
 - Steam Guard recovery currently relies on Steam's "I don't have access to my phone" flow (used many times). Plan: store the recovery code in KeePass after the password manager migration.
 - WhatsApp backups: dislikes the Google Drive route and the manual database copy is janky. Wants to avoid Google Drive for chats. Unsolved.
+- Seedvault backup: broken, needs fixing (TODO, noted 2026-12-13). Plan is to point it at Cobblestone, together with Tessar's Kup backups.
