@@ -8,6 +8,20 @@ You can use this for whatever you want, it's public domain. Couldn't care less. 
 I leave this public so I can easily download it.
 
 Technically I should hide some of the stuff here because it tells you exactly what to target here if you want to hack me. But does it really matter? Security through obscurity isn't real anyways. 
+
+## Devices
+| Device | What | Status |
+|---|---|---|
+| Navi | desktop (Ryzen 5 3600, RTX 2060), main work computer | **active** |
+| Tessar | laptop (ThinkPad X13 Gen 2i) | **active** |
+| MegaPixel | phone (Pixel 7a) | **active** |
+| Cobblestone | NAS / server | **active** |
+| Galaxy S22 | phone (no name recorded) | not active |
+| Clicks Communicator | phone | planned |
+
+Details per device in `machines/`.
+
+## Files
 | Path | What |
 |---|---|
 | `CLAUDE.md` | how Claude should work here |
