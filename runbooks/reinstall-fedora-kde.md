@@ -7,7 +7,8 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
 - Anything not in the Filestuffs/Obsidian Syncthing folders should be on Cobblestone.
 
 ## 0. Installer
-- Fedora KDE Plasma Desktop edition. Fedora version installed on 2026-12-13: **not recorded** (TODO).
+- Fedora KDE Plasma Desktop edition. Installed Fedora 45 on 2026-12-13.
+- Turn on sshd so Claude can reach it: `sudo systemctl enable --now sshd` (Fedora ships it off). Done on Tessar 2026-12-13.
 - Set the hostname to `tessar` so `apv@tessar.local` works (check with `hostnamectl`; fix with `sudo hostnamectl hostname tessar`).
 - Make sure Intel VT-x is enabled in BIOS/UEFI for KVM.
 

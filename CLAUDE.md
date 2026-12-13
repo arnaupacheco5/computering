@@ -12,7 +12,7 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 ## Reaching the machines (SSH)
 - User is always `apv`.
 - Hostname is the machine's name: `<name>.local` on the LAN, plain `<name>` over Tailscale. E.g. `ssh apv@navi.local`, `ssh apv@tessar`, `ssh apv@cobblestone`.
-- Whether sshd is actually enabled on each machine: not recorded yet.
+- sshd: enabled on Tessar (2026-12-13). Navi and Cobblestone: not recorded yet.
 
 ## Rules (short version of preferences.md)
 - **KISS.** The easiest, least messy, most reproducible fix wins. No voodoo.

@@ -12,7 +12,7 @@ Former daily driver. Now used for YouTube in bed, for taking along on computer r
 - SSH: `apv@tessar.local` on the LAN, `apv@tessar` over Tailscale.
 
 ## Current OS
-- **Fedora KDE**, installed 2026-12-13, replacing Ubuntu (GNOME). Fedora version: not recorded (TODO).
+- **Fedora 45 KDE**, installed 2026-12-13, replacing Ubuntu (GNOME). sshd enabled (2026-12-13).
 - Setup: `scripts/fedora-kde-setup.sh` (see `runbooks/reinstall-fedora-kde.md`). Whether it has been run yet: not recorded (TODO).
 - Steam via dnf (RPM Fusion nonfree), not flatpak. Firefox: flatpak (RPM removed by the script).
 - Backups: Kup (System Settings > Backups). Destination will be Cobblestone; setup postponed (decided 2026-12-13).
