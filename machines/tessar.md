@@ -13,7 +13,9 @@ Former daily driver. Now used for YouTube in bed, for taking along on computer r
 
 ## Current OS
 - **Fedora 45 KDE**, installed 2026-12-13, replacing Ubuntu (GNOME). sshd enabled (2026-12-13).
-- Setup: `scripts/fedora-kde-setup.sh` (see `runbooks/reinstall-fedora-kde.md`). Whether it has been run yet: not recorded (TODO).
+- Setup: `scripts/fedora-kde-setup.sh` (see `runbooks/reinstall-fedora-kde.md`). An early version (v1/v2) was run by Arnau on 2026-12-13 from `~/computering`: all shared flatpaks, Steam, Kup+bup, Syncthing, Tailscale in. VS Code and Merkuro (v3) still to install.
+- Taskbar pinned 2026-12-13 over SSH from Navi (`kde-taskbar.sh`); Calendar, VS Code, Premiere skipped until installed.
+- SSH key from Navi authorized on Tessar (ssh-copy-id, 2026-12-13).
 - Steam via dnf (RPM Fusion nonfree), not flatpak. Firefox: flatpak (RPM removed by the script).
 - Backups: Kup (System Settings > Backups). Destination will be Cobblestone; setup postponed (decided 2026-12-13).
 - No KDE settings changed from defaults recorded yet.
