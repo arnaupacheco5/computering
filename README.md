@@ -18,7 +18,6 @@ Technically I should hide some of the stuff here because it tells you exactly wh
 | Cobblestone | NAS / server | **active** |
 | Galaxy S22 | phone (no name recorded) | not active |
 | Clicks Communicator | phone | planned |
-| Anycubic Kobra 3 V2 Combo | 3D printer | not listed as active |
 
 Details per device in `machines/`.
 
