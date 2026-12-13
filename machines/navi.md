@@ -15,6 +15,7 @@ Main work computer. User `apv@navi`. Has had many names as hardware upgrades cha
 - SSH: `apv@navi.local` on the LAN, `apv@navi` over Tailscale.
 
 ## Current OS
+- **Plan (2026-12-13): most likely switching back to Fedora KDE**, to match Tessar. Use `runbooks/reinstall-fedora-kde.md`; the script handles the Nvidia driver.
 - **Ubuntu (GNOME)**, installed 2026-12-02, replacing Fedora 44 KDE.
 - Accidentally installed the **reduced/minimal** Ubuntu, so many flatpaks on Navi are experiments or stand-ins for missing default apps. A pasted flatpak list from Navi is NOT a keep list; `topics/apps.md` is.
 - Nvidia drivers installed themselves automatically on Ubuntu.

@@ -3,6 +3,7 @@
 Dated log of what was done and fixed. Newest first. Keep adding to it.
 
 ## 2026-12-13
+- Added Cameractrls (`hu.irl.cameractrls`) to the shared flatpak list. Fedora script v4 now also fits Navi (Nvidia akmod + Secure Boot key when an Nvidia GPU is found), since Navi will most likely go back to Fedora KDE and both machines must stay in equilibrium.
 - Tessar reinstalled with Fedora KDE (by Arnau). Added `scripts/fedora-kde-setup.sh` and `runbooks/reinstall-fedora-kde.md`: dnf instead of apt, Steam via dnf from RPM Fusion nonfree, `@virtualization` for KVM, Kup backups (`kup-backup` + `bup` + `rsync`; Fedora doesn't preinstall Kup, Debian did), Firefox RPM swapped for the flatpak, GNOME bits dropped (KDE Connect built in). Kup backups will go to Cobblestone, but that's postponed until Seedvault on the phone gets fixed too.
 - Fedora script v3 also installs VS Code (Microsoft RPM repo) and Merkuro (KDE calendar), Arnau said yes to both.
 - Tessar: Arnau ran an early version of the Fedora script; Navi's SSH key copied to Tessar; Claude pinned the taskbar over SSH from Navi (14 apps; Calendar, VS Code, Premiere pending).

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fedora KDE setup - Tessar (laptop), reinstalled with Fedora KDE on 2026-12-13.
-# Same app set as Navi: the flatpak list is shared with ubuntu-setup.sh via scripts/flatpaks.txt.
+# Fedora KDE setup - for BOTH Tessar (laptop, Fedora 45 KDE since 2026-12-13) and Navi (desktop,
+# expected to move back to Fedora KDE). The two must stay in equilibrium: same script, same apps.
+# The flatpak list is shared with ubuntu-setup.sh via scripts/flatpaks.txt.
+# Hardware differences are detected, not hardcoded (Nvidia drivers only if an Nvidia GPU is found).
 # Run with:  bash scripts/fedora-kde-setup.sh     (as your normal user, NOT with sudo; it asks for sudo itself)
 # Safe to re-run: anything already installed/enabled is skipped.
-# Last revised: 2026-12-13 (v3: taskbar pins, VS Code, Merkuro calendar)
+# Last revised: 2026-12-13 (v4: works for Navi too: Nvidia drivers when an Nvidia GPU is found)
 
 set -u
 
@@ -46,7 +48,7 @@ fi
 sudo virsh net-autostart default 2>/dev/null || true
 sudo virsh net-start default 2>/dev/null || true
 echo "--- KVM check - the 'hardware virtualization' line should say PASS"
-sudo virt-host-validate qemu || echo "!! If hardware virtualization FAILs: enable Intel VT-x in BIOS/UEFI"
+sudo virt-host-validate qemu || echo "!! If hardware virtualization FAILs: enable it in BIOS/UEFI (Intel VT-x on Tessar, AMD-V/SVM on Navi)"
 
 echo "=== 4/7  Steam (RPM via RPM Fusion nonfree, NOT flatpak) ==="
 # Flatpak Steam needs manual access to external drives and isn't officially supported.
@@ -58,6 +60,31 @@ else
   echo "RPM Fusion already enabled, skipping."
 fi
 sudo dnf install -y steam || echo "!! Steam failed to install, tell Claude"
+
+echo "=== 4a/7  Nvidia drivers (RPM Fusion akmod, only if an Nvidia GPU is present, i.e. Navi) ==="
+if lspci 2>/dev/null | grep -qi 'vga.*nvidia\|3d.*nvidia'; then
+  # Secure Boot: the driver module must be signed with a key the firmware trusts.
+  # This makes that key once and queues it for enrollment at the next reboot (asks you for a one-time password).
+  if mokutil --sb-state 2>/dev/null | grep -q enabled; then
+    sudo dnf install -y akmods kmodtool mokutil openssl
+    [ -f /etc/pki/akmods/certs/public_key.der ] || sudo kmodgenca -a
+    if ! mokutil --test-key /etc/pki/akmods/certs/public_key.der 2>/dev/null | grep -q "already enrolled"; then
+      echo ">>> Pick a one-time password now. On the next reboot a blue 'MOK management' screen appears:"
+      echo ">>> Enroll MOK > Continue > Yes > type that password > Reboot."
+      sudo mokutil --import /etc/pki/akmods/certs/public_key.der
+    fi
+  fi
+  if rpm -q akmod-nvidia >/dev/null 2>&1; then
+    echo "Nvidia driver already installed, skipping."
+  else
+    sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda
+    echo "--- Building the Nvidia module now (a few minutes, don't reboot yet)"
+    sudo akmods --force && sudo dracut --force
+    modinfo -F version nvidia || echo "!! Nvidia module didn't build - DON'T reboot, tell Claude"
+  fi
+else
+  echo "No Nvidia GPU, skipping."
+fi
 
 echo "=== 4b/7  VS Code (Microsoft's RPM repo, NOT flatpak: the flatpak is sandboxed away from your tools) ==="
 if [ ! -f /etc/yum.repos.d/vscode.repo ]; then
@@ -130,6 +157,7 @@ cat <<'EOT'
 
 Still manual (see runbooks/reinstall-fedora-kde.md):
  1. Log out and back in (libvirt group, so virt-manager works without a password prompt).
+    Navi/Nvidia: REBOOT instead (enroll the MOK key on the blue screen if asked), then check with nvidia-smi.
  2. Tailscale:  sudo tailscale up --qr   (scan from phone)
                 sudo tailscale set --operator=$USER
  3. Syncthing: already running. Open Syncthing Tray (or http://127.0.0.1:8384),
