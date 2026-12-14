@@ -74,7 +74,7 @@ if lspci 2>/dev/null | grep -qi 'vga.*nvidia\|3d.*nvidia'; then
   if mokutil --sb-state 2>/dev/null | grep -q enabled; then
     sudo dnf install -y akmods kmodtool mokutil openssl
     [ -f /etc/pki/akmods/certs/public_key.der ] || sudo kmodgenca -a
-    if ! mokutil --test-key /etc/pki/akmods/certs/public_key.der 2>/dev/null | grep -qi "already"; then  # enrolled or queued
+    if ! sudo mokutil --test-key /etc/pki/akmods/certs/public_key.der 2>/dev/null | grep -qi "already"; then  # enrolled or queued
       echo ">>> Pick a one-time password now. On the next reboot a blue 'MOK management' screen appears:"
       echo ">>> Enroll MOK > Continue > Yes > type that password > Reboot."
       sudo mokutil --import /etc/pki/akmods/certs/public_key.der
@@ -94,6 +94,8 @@ if lspci 2>/dev/null | grep -qi 'vga.*nvidia\|3d.*nvidia'; then
     echo "--- Building the Nvidia module for $NEWEST (a few minutes, don't reboot yet)"
     sudo akmods --force --kernels "$NEWEST" && sudo dracut --force --kver "$NEWEST"
     modinfo -F version -k "$NEWEST" nvidia || echo "!! Nvidia module didn't build - DON'T reboot, tell Claude"
+    # Make sure GRUB boots the kernel that has the driver (on Navi it stayed on the old one, 2026-12-14).
+    sudo grubby --set-default "/boot/vmlinuz-$NEWEST"
   fi
 else
   echo "No Nvidia GPU, skipping."
