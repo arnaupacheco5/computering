@@ -3,7 +3,7 @@
 Dated log of what was done and fixed. Newest first. Keep adding to it.
 
 ## 2026-12-14
-- Navi reinstalled with Fedora 45 KDE (by Arnau, not reported beforehand). Ran `fedora-kde-setup.sh` v4: the Nvidia step failed. Cause: the system was half-updated (new kernel 7.3.8 installed but running 7.2.11; `zstd` tool 1.5.7 vs `libzstd` 1.6.0) so dracut couldn't build the 7.3.8 initramfs and akmods had no kernel-devel for 7.2.11. Recovery given: don't reboot, `dnf upgrade --refresh`, build akmods for the newest kernel, `dracut --regenerate-all --force`, then reboot + enroll MOK. Outcome: TODO (waiting on Arnau's output).
+- Navi reinstalled with Fedora 45 KDE (by Arnau, not reported beforehand). Ran `fedora-kde-setup.sh` v4: the Nvidia step failed. Cause: the system was half-updated (new kernel 7.3.8 installed but running 7.2.11; `zstd` tool 1.5.7 vs `libzstd` 1.6.0) so dracut couldn't build the 7.3.8 initramfs and akmods had no kernel-devel for 7.2.11. Recovery given: don't reboot, `dnf upgrade --refresh`, build akmods for the newest kernel, `dracut --regenerate-all --force`, then reboot + enroll MOK. Result: `zstd`/`libzstd` both 1.6.0 after the upgrade, initramfs rebuilt for 7.2.11 and 7.3.8, Nvidia 620.85.02 built for 7.3.8 (the 7.2.11 build error is expected, no kernel-devel for it). Reboot + MOK enrollment: TODO, waiting on Arnau. Navi's repo copy is a downloaded zip at `~/Escriptori/computering-main`, not a git clone.
 - Script v5: full `dnf upgrade --refresh` first; Nvidia step only builds when running the newest kernel (else asks to reboot and re-run), with matching `kernel-devel`.
 
 ## 2026-12-13
