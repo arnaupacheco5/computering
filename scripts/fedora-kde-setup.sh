@@ -5,9 +5,10 @@
 # Hardware differences are detected, not hardcoded (Nvidia drivers only if an Nvidia GPU is found).
 # Run with:  bash scripts/fedora-kde-setup.sh     (as your normal user, NOT with sudo; it asks for sudo itself)
 # Safe to re-run: anything already installed/enabled is skipped.
-# Last revised: 2026-12-13 (v4: works for Navi too: Nvidia drivers when an Nvidia GPU is found)
+# Last revised: 2026-12-14 (v5: full dnf upgrade first; Nvidia only built for the running = newest kernel)
 
 set -u
+NVIDIA_PENDING=0
 
 # Shared flatpak list (checked up front so nothing half-runs without it)
 LIST="$(dirname "$(readlink -f "$0")")/flatpaks.txt"
@@ -15,6 +16,11 @@ if [ ! -f "$LIST" ]; then
   echo "!! $LIST not found - run this from the repo (scripts/ folder), not a lone copy."
   exit 1
 fi
+
+echo "=== 0/7  Full system update first ==="
+# A fresh install is behind; installing on top of half-updated packages broke Navi on 2026-12-14
+# (zstd tool vs library mismatch -> dracut couldn't build the new kernel's initramfs).
+sudo dnf upgrade --refresh -y
 
 echo "=== 1/7  dnf packages ==="
 # flatpak + KDE Connect already ship with Fedora KDE; listed so a re-run fixes them if missing.
@@ -68,19 +74,26 @@ if lspci 2>/dev/null | grep -qi 'vga.*nvidia\|3d.*nvidia'; then
   if mokutil --sb-state 2>/dev/null | grep -q enabled; then
     sudo dnf install -y akmods kmodtool mokutil openssl
     [ -f /etc/pki/akmods/certs/public_key.der ] || sudo kmodgenca -a
-    if ! mokutil --test-key /etc/pki/akmods/certs/public_key.der 2>/dev/null | grep -q "already enrolled"; then
+    if ! mokutil --test-key /etc/pki/akmods/certs/public_key.der 2>/dev/null | grep -qi "already"; then  # enrolled or queued
       echo ">>> Pick a one-time password now. On the next reboot a blue 'MOK management' screen appears:"
       echo ">>> Enroll MOK > Continue > Yes > type that password > Reboot."
       sudo mokutil --import /etc/pki/akmods/certs/public_key.der
     fi
   fi
-  if rpm -q akmod-nvidia >/dev/null 2>&1; then
-    echo "Nvidia driver already installed, skipping."
+  # The module must be built for the kernel you'll boot. If the update above brought a new kernel,
+  # reboot into it first, then re-run this script (it skips everything already done).
+  NEWEST="$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort -V | tail -1)"
+  if [ "$(uname -r)" != "$NEWEST" ]; then
+    echo "!! Running kernel $(uname -r) but newest installed is $NEWEST."
+    echo "!! Skipping Nvidia for now: REBOOT, then run this script again."
+    NVIDIA_PENDING=1
+  elif modinfo -k "$NEWEST" nvidia >/dev/null 2>&1; then
+    echo "Nvidia module already built for $NEWEST, skipping."
   else
-    sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda
-    echo "--- Building the Nvidia module now (a few minutes, don't reboot yet)"
-    sudo akmods --force && sudo dracut --force
-    modinfo -F version nvidia || echo "!! Nvidia module didn't build - DON'T reboot, tell Claude"
+    sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda "kernel-devel-$NEWEST"
+    echo "--- Building the Nvidia module for $NEWEST (a few minutes, don't reboot yet)"
+    sudo akmods --force --kernels "$NEWEST" && sudo dracut --force --kver "$NEWEST"
+    modinfo -F version -k "$NEWEST" nvidia || echo "!! Nvidia module didn't build - DON'T reboot, tell Claude"
   fi
 else
   echo "No Nvidia GPU, skipping."
@@ -149,6 +162,9 @@ bash "$(dirname "$(readlink -f "$0")")/kde-taskbar.sh"
 
 echo
 echo "================ DONE ================"
+if [ "$NVIDIA_PENDING" = 1 ]; then
+  echo "!! Nvidia driver NOT installed yet: reboot into the new kernel, then run this script again."
+fi
 if [ ${#FAILED[@]} -gt 0 ]; then
   echo "These flatpaks FAILED (wrong ID or no network) - tell Claude:"
   printf '  %s\n' "${FAILED[@]}"

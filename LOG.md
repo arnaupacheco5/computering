@@ -2,6 +2,10 @@
 
 Dated log of what was done and fixed. Newest first. Keep adding to it.
 
+## 2026-12-14
+- Navi reinstalled with Fedora 45 KDE (by Arnau, not reported beforehand). Ran `fedora-kde-setup.sh` v4: the Nvidia step failed. Cause: the system was half-updated (new kernel 7.3.8 installed but running 7.2.11; `zstd` tool 1.5.7 vs `libzstd` 1.6.0) so dracut couldn't build the 7.3.8 initramfs and akmods had no kernel-devel for 7.2.11. Recovery given: don't reboot, `dnf upgrade --refresh`, build akmods for the newest kernel, `dracut --regenerate-all --force`, then reboot + enroll MOK. Outcome: TODO (waiting on Arnau's output).
+- Script v5: full `dnf upgrade --refresh` first; Nvidia step only builds when running the newest kernel (else asks to reboot and re-run), with matching `kernel-devel`.
+
 ## 2026-12-13
 - Added Cameractrls (`hu.irl.cameractrls`) to the shared flatpak list. Fedora script v4 now also fits Navi (Nvidia akmod + Secure Boot key when an Nvidia GPU is found), since Navi will most likely go back to Fedora KDE and both machines must stay in equilibrium.
 - Tessar reinstalled with Fedora KDE (by Arnau). Added `scripts/fedora-kde-setup.sh` and `runbooks/reinstall-fedora-kde.md`: dnf instead of apt, Steam via dnf from RPM Fusion nonfree, `@virtualization` for KVM, Kup backups (`kup-backup` + `bup` + `rsync`; Fedora doesn't preinstall Kup, Debian did), Firefox RPM swapped for the flatpak, GNOME bits dropped (KDE Connect built in). Kup backups will go to Cobblestone, but that's postponed until Seedvault on the phone gets fixed too.

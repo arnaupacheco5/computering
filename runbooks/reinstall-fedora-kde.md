@@ -20,11 +20,12 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
 ## 2. Install everything
 - `git clone https://github.com/arnaupacheco5/computering && bash computering/scripts/fedora-kde-setup.sh` (as your user, not sudo). Safe to re-run. Needs `scripts/flatpaks.txt` next to it.
 - What it does:
+  - Full `dnf upgrade --refresh` first (a fresh install is behind; see LOG 2026-12-14).
   - dnf: flatpak, KDE Connect, Syncthing, **Kup (`kup-backup`) + `bup` + `rsync`** for the Backups page, `cifs-utils` (to mount Cobblestone).
   - Syncthing as a systemd user service (starts at login on its own; no "Start Syncthing" launcher needed).
   - KVM: `@virtualization` group + swtpm, libvirt sockets, user in `libvirt` group, default NAT network autostarted, `virt-host-validate` check. Don't enable the old `libvirtd.service` on Fedora.
   - Steam from **RPM Fusion nonfree** via dnf (enables RPM Fusion free+nonfree first). Not flatpak.
-  - Navi only (detected): Nvidia driver `akmod-nvidia` from RPM Fusion. With Secure Boot on it creates a signing key and asks for a one-time password; reboot and on the blue MOK screen pick Enroll MOK > Continue > Yes > that password. Check with `nvidia-smi`. Navi notes: Steam library split (CS2 on SSD, rest on the HDD under /mnt) is set by hand in Steam.
+  - Navi only (detected): Nvidia driver `akmod-nvidia` from RPM Fusion. With Secure Boot on it creates a signing key and asks for a one-time password; reboot and on the blue MOK screen pick Enroll MOK > Continue > Yes > that password. Check with `nvidia-smi`. If the update brought a new kernel, the script skips Nvidia and tells you to reboot and re-run it, so the module is built for the kernel you actually boot. Navi notes: Steam library split (CS2 on SSD, rest on the HDD under /mnt) is set by hand in Steam.
   - VS Code from Microsoft's RPM repo (`/etc/yum.repos.d/vscode.repo`), updates come with normal system updates.
   - Merkuro (KDE calendar) via dnf, since Fedora KDE ships no calendar app.
   - Tailscale (official installer).
