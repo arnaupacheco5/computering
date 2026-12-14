@@ -31,6 +31,7 @@ Navi: Ubuntu (GNOME) since 2026-12-02. Tessar: Fedora KDE since 2026-12-13 (was 
 | GIMP | `org.gimp.GIMP` | |
 | Kdenlive | `org.kde.kdenlive` | video editing |
 | KeePassXC | `org.keepassxc.KeePassXC` | master password, no fingerprint on Linux |
+| Cameractrls | `hu.irl.cameractrls` | webcam settings (focus, exposure, etc.), added 2026-12-13 |
 
 ## Distro packages / other, on purpose
 | What | Ubuntu (Navi) | Fedora KDE (Tessar) |

@@ -1,6 +1,6 @@
-# Fedora KDE reinstall runbook (Tessar laptop)
+# Fedora KDE reinstall runbook (Tessar laptop, and Navi when it moves back)
 
-Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still Ubuntu GNOME (`reinstall-ubuntu.md`). Both keep the same app set: the flatpak list lives in `scripts/flatpaks.txt` and both setup scripts read it.
+Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still Ubuntu GNOME (`reinstall-ubuntu.md`) but will most likely move back to Fedora KDE, so this runbook and script are written for both. Both keep the same app set and setup (equilibrium): the flatpak list lives in `scripts/flatpaks.txt` and both setup scripts read it.
 
 ## Before wiping
 - Check `topics/accounts.md` so you know what to sign back into.
@@ -9,8 +9,9 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
 ## 0. Installer
 - Fedora KDE Plasma Desktop edition. Installed Fedora 45 on 2026-12-13.
 - Turn on sshd so Claude can reach it: `sudo systemctl enable --now sshd` (Fedora ships it off). Done on Tessar 2026-12-13.
-- Set the hostname to `tessar` so `apv@tessar.local` works (check with `hostnamectl`; fix with `sudo hostnamectl hostname tessar`).
-- Make sure Intel VT-x is enabled in BIOS/UEFI for KVM.
+- Set the hostname to the machine name (`tessar` / `navi`) so `apv@<name>.local` works (check with `hostnamectl`; fix with `sudo hostnamectl hostname <name>`).
+- Make sure virtualization is enabled in BIOS/UEFI for KVM (Intel VT-x on Tessar, AMD-V/SVM on Navi).
+- Then from the other machine: `ssh-copy-id apv@<name>.local` so Claude can SSH in.
 
 ## 1. Settings
 - Nothing changed from defaults yet. If any setting gets changed, log it here.
@@ -23,6 +24,7 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
   - Syncthing as a systemd user service (starts at login on its own; no "Start Syncthing" launcher needed).
   - KVM: `@virtualization` group + swtpm, libvirt sockets, user in `libvirt` group, default NAT network autostarted, `virt-host-validate` check. Don't enable the old `libvirtd.service` on Fedora.
   - Steam from **RPM Fusion nonfree** via dnf (enables RPM Fusion free+nonfree first). Not flatpak.
+  - Navi only (detected): Nvidia driver `akmod-nvidia` from RPM Fusion. With Secure Boot on it creates a signing key and asks for a one-time password; reboot and on the blue MOK screen pick Enroll MOK > Continue > Yes > that password. Check with `nvidia-smi`. Navi notes: Steam library split (CS2 on SSD, rest on the HDD under /mnt) is set by hand in Steam.
   - VS Code from Microsoft's RPM repo (`/etc/yum.repos.d/vscode.repo`), updates come with normal system updates.
   - Merkuro (KDE calendar) via dnf, since Fedora KDE ships no calendar app.
   - Tailscale (official installer).
@@ -32,7 +34,7 @@ Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still
 - Dropped vs. Ubuntu: GNOME Tweaks, GSConnect, Extension Manager (KDE Connect is built in), Bazaar (Discover is KDE's store; Bazaar isn't packaged for Fedora anyway).
 
 ## 3. Manual steps after the script
-1. Log out and back in (libvirt group).
+1. Log out and back in (libvirt group). On Navi reboot instead (Nvidia driver + MOK enrollment).
 2. Tailscale: `sudo tailscale up --qr`, scan from phone, then `sudo tailscale set --operator=$USER`.
 3. Syncthing: open Syncthing Tray (or http://127.0.0.1:8384). Add Cobblestone by device ID (tick Introducer), accept Filestuffs and Obsidian.
 4. KDE Connect: System Settings > KDE Connect, pair with Navi and the phone.

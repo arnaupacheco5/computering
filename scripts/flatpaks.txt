@@ -29,3 +29,4 @@ com.obsproject.Studio
 org.gimp.GIMP
 org.kde.kdenlive
 org.keepassxc.KeePassXC
+hu.irl.cameractrls                  # Cameractrls (webcam settings)
