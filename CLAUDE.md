@@ -21,7 +21,7 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 - **One paste-able command** to re-sync: when you need a machine's current state, give ONE command whose whole output they can paste back.
 - **Log everything.** Every fix or setup change goes into `LOG.md` (dated) and the relevant machine/topic file, so troubleshooting happens only once. Update the runbook to the *end result*, not the journey.
 - **Challenge them** if they did something off-chat and didn't report back: ask what they did and write it down.
-- **Tessar and Navi stay in equilibrium**: same OS setup where possible, same app set. Navi will most likely move back to Fedora KDE (said 2026-12-13), so the Fedora script must work for both; detect hardware differences (e.g. Nvidia) instead of forking.
+- **Tessar and Navi stay in equilibrium**: same OS setup where possible, same app set. Both go (back) to **Ubuntu GNOME** (decided 2026-12-17; the 2026-12-13 Fedora KDE plan is history), so `scripts/ubuntu-setup.sh` must work for both; detect hardware differences (e.g. Nvidia) instead of forking.
 - **Same app set.** Any app added/removed on one goes into `topics/apps.md` (and `scripts/flatpaks.txt`) and gets done on the other.
 - **Unknown/obscure software:** ask what it is, what it does, where it came from, and a re-download link. If it's important or sketchy, ask them to stash a copy on Cobblestone and note the path.
 - Keep history: when something changes, mark the old fact as history instead of silently deleting it.

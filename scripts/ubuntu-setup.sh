@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Ubuntu (GNOME) setup - Navi (desktop). Tessar moved to Fedora KDE on 2026-12-13: use fedora-kde-setup.sh there.
+# Ubuntu (GNOME) setup - for BOTH Tessar (laptop) and Navi (desktop). Back in use for both since 2026-12-17.
 # Run with:  bash scripts/ubuntu-setup.sh
 # Safe to re-run: anything already installed is skipped.
-# Last revised: 2026-12-13 (v8: flatpak list moved to scripts/flatpaks.txt, shared with Fedora KDE)
+# Last revised: 2026-12-17 (v9: installs openssh-server so Claude can SSH in)
 # Needs scripts/flatpaks.txt next to it (clone/download the whole scripts/ folder).
 
 set -u
@@ -16,7 +16,8 @@ fi
 
 echo "=== 1/4  apt packages ==="
 sudo apt update
-sudo apt install -y flatpak syncthing gnome-tweaks gnome-shell-extension-gsconnect
+sudo apt install -y flatpak syncthing gnome-tweaks gnome-shell-extension-gsconnect openssh-server
+sudo systemctl enable --now ssh 2>/dev/null || true   # so Claude can reach apv@<name>.local
 # Syncthing: this one package gives "Start Syncthing" + "Syncthing Web UI".
 
 # Bazaar (the app store) comes from apt, NOT flatpak (flatpak version misbehaves).
