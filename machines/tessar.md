@@ -29,6 +29,7 @@ Same set as Navi, see `topics/apps.md`. Tessar-specific notes:
 
 ## Wishes
 - Eventually wants the lightest, most compact, cheap laptop. Dislikes Thunderbolt docks.
+- 2026-12-17: using Tessar docked as the main machine anyway. Arnau: hates Thunderbolt docks, but hates keeping two systems in sync even more. Dock model: not recorded.
 - Account order on a fresh install: password manager first, then other accounts, using passkeys.
 
 ## History
