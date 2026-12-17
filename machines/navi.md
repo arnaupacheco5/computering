@@ -15,7 +15,9 @@ Main work computer. User `apv@navi`. Has had many names as hardware upgrades cha
 - SSH: `apv@navi.local` on the LAN, `apv@navi` over Tailscale.
 
 ## Current OS
-- **Plan (2026-12-13): most likely switching back to Fedora KDE**, to match Tessar. Use `runbooks/reinstall-fedora-kde.md`; the script handles the Nvidia driver.
+- **Plan (2026-12-17): Ubuntu GNOME**, same as Tessar. Use `runbooks/reinstall-ubuntu.md`. Currently unplugged; Tessar is the main machine for now.
+- Project notes say Navi was moved to Fedora 45 KDE on 2026-12-14 (Nvidia via RPM Fusion akmod), but that never made it into this repo. TODO: confirm what's on it now.
+- *History:* plan on 2026-12-13 was to move back to Fedora KDE to match Tessar.
 - **Ubuntu (GNOME)**, installed 2026-12-02, replacing Fedora 44 KDE.
 - Accidentally installed the **reduced/minimal** Ubuntu, so many flatpaks on Navi are experiments or stand-ins for missing default apps. A pasted flatpak list from Navi is NOT a keep list; `topics/apps.md` is.
 - Nvidia drivers installed themselves automatically on Ubuntu.

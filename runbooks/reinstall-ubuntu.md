@@ -1,6 +1,6 @@
-# Ubuntu reinstall runbook (Navi desktop, GNOME)
+# Ubuntu reinstall runbook (Tessar and Navi, GNOME)
 
-> Tessar moved to Fedora KDE on 2026-12-13: see `reinstall-fedora-kde.md`. This was used for both machines 2026-12-02 to 2026-12-13.
+> Current runbook for BOTH machines again (2026-12-17). Tessar was on Fedora KDE 2026-12-13 to 2026-12-17 and came back; Navi follows. Used for both 2026-12-02 to 2026-12-13 too.
 
 Last revised: 2026-12-02. Replaces the Debian/KDE one (`archive/tessar-debian-kde.md`) and the old Fedora setup for Navi. Both machines run the same app set.
 
@@ -10,6 +10,7 @@ Last revised: 2026-12-02. Replaces the Debian/KDE one (`archive/tessar-debian-kd
 
 ## 0. Installer
 - Choose the REGULAR installation, not the minimal one (the regular one includes the default GNOME apps: LibreOffice, Calculator, Calendar, etc.). Navi was accidentally installed minimal once and the missing apps were added by hand as flatpaks.
+- SSH: the script installs `openssh-server` (Ubuntu doesn't ship it), so Claude can reach `apv@<name>.local`. Set the hostname to the machine name if the installer didn't (`hostnamectl`).
 - Nvidia drivers install themselves automatically on Ubuntu (nothing to do on Navi).
 - Make sure virtualization is enabled in BIOS/UEFI (AMD-V/SVM on Navi, Intel VT-x on Tessar) for KVM.
 

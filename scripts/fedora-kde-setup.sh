@@ -7,6 +7,8 @@
 # Safe to re-run: anything already installed/enabled is skipped.
 # Last revised: 2026-12-13 (v4: works for Navi too: Nvidia drivers when an Nvidia GPU is found)
 
+# HISTORY (2026-12-17): not in use, both machines are going Ubuntu GNOME (ubuntu-setup.sh). Kept just in case.
+
 set -u
 
 # Shared flatpak list (checked up front so nothing half-runs without it)

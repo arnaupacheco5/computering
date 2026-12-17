@@ -1,5 +1,7 @@
 # Fedora KDE reinstall runbook (Tessar laptop, and Navi when it moves back)
 
+> **History (2026-12-17):** not in use. Tessar went back to Ubuntu GNOME on 2026-12-17 and Navi will follow: use `reinstall-ubuntu.md`. Kept in case Fedora comes back.
+
 Last revised: 2026-12-13. Tessar runs Fedora KDE since 2026-12-13; Navi is still Ubuntu GNOME (`reinstall-ubuntu.md`) but will most likely move back to Fedora KDE, so this runbook and script are written for both. Both keep the same app set and setup (equilibrium): the flatpak list lives in `scripts/flatpaks.txt` and both setup scripts read it.
 
 ## Before wiping
