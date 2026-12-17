@@ -5,6 +5,7 @@ Dated log of what was done and fixed. Newest first. Keep adding to it.
 ## 2026-12-17
 - Tessar reinstalled with Ubuntu (GNOME, regular install) by Arnau, replacing Fedora 45 KDE after 4 days. Reason: likes GNOME, Ubuntu ships it sane, some apps only support Ubuntu. Navi will go Ubuntu too. Tessar is the main machine for now, with a dock, while Navi is unplugged.
 - VS Code on Tessar: snap, installed by Arnau.
+- Ubuntu script v10: adds the FlatPark flatpak remote (user scope) next to Flathub, as Arnau asked. No apps from it yet.
 - Ubuntu script v9: installs and enables `openssh-server`. Ubuntu runbook/script are for both machines again; Fedora runbook/script marked as history.
 
 ## 2026-12-13

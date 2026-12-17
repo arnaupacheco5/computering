@@ -48,6 +48,7 @@ Tessar: Ubuntu GNOME again since 2026-12-17 (Fedora KDE 2026-12-13 to 2026-12-17
 | Tailscale | official installer | official installer |
 
 Details (Ubuntu unless noted):
+- **Flatpak remotes** (user scope): Flathub, plus **FlatPark** (`https://dl.flatpark.org/flatpark.flatpakrepo`, added 2026-12-17 at Arnau's request). No apps from FlatPark yet. TODO: what it is and why, from Arnau.
 - **Syncthing** (`syncthing` apt: gives "Start Syncthing" + "Syncthing Web UI"). Not flatpak: it can't reach other apps' data (e.g. Minecraft worlds).
 - **Bazaar** (`bazaar` apt): store app; the flatpak version doesn't work properly.
 - **GNOME Tweaks**, **GSConnect** (`gnome-tweaks`, `gnome-shell-extension-gsconnect` apt). GSConnect is the only GNOME extension.
