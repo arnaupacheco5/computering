@@ -6,13 +6,13 @@ This repo is the source of truth for Arnau's computers: what they are, what's in
 - `preferences.md` — how Arnau wants help. Follow it.
 - `machines/` — one file per device (Navi, Tessar, phones, Cobblestone NAS).
 - `topics/apps.md` — the app set both computers should have.
-- `runbooks/reinstall-ubuntu.md` (Navi) and `runbooks/reinstall-fedora-kde.md` (Tessar) — what to do when Arnau says "I'm reinstalling". Use `scripts/ubuntu-setup.sh` / `scripts/fedora-kde-setup.sh`, which share `scripts/flatpaks.txt`.
+- `runbooks/reinstall-ubuntu.md` (both machines since 2026-12-17) — what to do when Arnau says "I'm reinstalling". Use `scripts/ubuntu-setup.sh`, which reads `scripts/flatpaks.txt`. (`reinstall-fedora-kde.md` / `fedora-kde-setup.sh` are history, Tessar 2026-12-13 to 2026-12-17.)
 - `LOG.md` — dated log of what was done and fixed.
 
 ## Reaching the machines (SSH)
 - User is always `apv`.
 - Hostname is the machine's name: `<name>.local` on the LAN, plain `<name>` over Tailscale. E.g. `ssh apv@navi.local`, `ssh apv@tessar`, `ssh apv@cobblestone`.
-- sshd: enabled on Tessar (2026-12-13). Navi and Cobblestone: not recorded yet.
+- sshd: Ubuntu doesn't ship it; `ubuntu-setup.sh` v9 installs it. Tessar: TODO after the 2026-12-17 reinstall (was enabled on Fedora 2026-12-13). Navi and Cobblestone: not recorded yet.
 
 ## Rules (short version of preferences.md)
 - **KISS.** The easiest, least messy, most reproducible fix wins. No voodoo.
